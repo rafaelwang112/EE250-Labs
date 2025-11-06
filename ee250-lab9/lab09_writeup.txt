@@ -1,0 +1,26 @@
+Lab 9
+
+Team Members
+Rafael Wang (USC ID: 6189106477)
+
+Answer for Question 1a:
+The authentication used here is a password-based authentication, so the client simply sends their username
+and password to the InfluxDB server for authentication. No keys are used for authentication. 
+
+Answer for Question 1b:
+For TLS encryption, when the client sends a message to the server, it uses the server's public key to encrypt the 
+message. In the lab, the public key comes from the server certificate server-cert.pem. Then, the server uses its
+private key to decrypt the message, which in this lab, is the server-key.pem. For crypto authentication, the server
+verifies a message is from a given client as the client first uses its private key to create a signature. The server
+uses the client's public key to verify the signature and ensure the message was actually from the given client.
+ 
+Answer for Question 2:
+Their names are server-cert.pem and server-key.pem. server-cert.pem is/contains the public key while server-key.pem
+is the private key.
+
+Answer for Question 3:
+A CA for public keys is an organization that confirms a server's identity and signs public key certificates to prove
+ownership of a public key. The kind of attack that a CA can prevent is a man-in-the-middle attack, in which an attacker
+would change the server's actual public key with their own key so they can attain the client's message. With a CA,
+the client could check to see if the received public key is real by seeing if the certificate was signed by a trustworthy
+CA. 
